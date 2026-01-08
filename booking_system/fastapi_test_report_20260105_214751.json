@@ -1,0 +1,156 @@
+{
+  "timestamp": "2026-01-05T21:47:51.832840",
+  "base_url": "http://localhost:8000",
+  "summary": {
+    "total": 16,
+    "passed": 4,
+    "failed": 12,
+    "success_rate": 25.0
+  },
+  "details": [
+    {
+      "endpoint": "/api/v1/health",
+      "method": "GET",
+      "status": 404,
+      "expected": 200,
+      "success": false,
+      "response_time": 2.0614280700683594,
+      "url": "http://localhost:8000/api/v1/health"
+    },
+    {
+      "endpoint": "/api/v1/sessions/available",
+      "method": "GET",
+      "status": 500,
+      "expected": 200,
+      "success": false,
+      "response_time": 0.03037261962890625,
+      "url": "http://localhost:8000/api/v1/sessions/available"
+    },
+    {
+      "endpoint": "/api/v1/sessions/available?session_type=private",
+      "method": "GET",
+      "status": 500,
+      "expected": 200,
+      "success": false,
+      "response_time": 2.029399871826172,
+      "url": "http://localhost:8000/api/v1/sessions/available?session_type=private"
+    },
+    {
+      "endpoint": "/",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 2.047961473464966,
+      "url": "http://localhost:8000/"
+    },
+    {
+      "endpoint": "/api/v1/health",
+      "method": "GET",
+      "status": 404,
+      "expected": 200,
+      "success": false,
+      "response_time": 2.0352389812469482,
+      "url": "http://localhost:8000/api/v1/health"
+    },
+    {
+      "endpoint": "/api/v1/sessions/available",
+      "method": "GET",
+      "status": 500,
+      "expected": 200,
+      "success": false,
+      "response_time": 0.005317211151123047,
+      "url": "http://localhost:8000/api/v1/sessions/available"
+    },
+    {
+      "endpoint": "/api/v1/sessions/available?session_type=private",
+      "method": "GET",
+      "status": 500,
+      "expected": 200,
+      "success": false,
+      "response_time": 2.0721211433410645,
+      "url": "http://localhost:8000/api/v1/sessions/available?session_type=private"
+    },
+    {
+      "endpoint": "/",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 2.0218424797058105,
+      "url": "http://localhost:8000/"
+    },
+    {
+      "endpoint": "/api/v1/health",
+      "method": "GET",
+      "status": 404,
+      "expected": 200,
+      "success": false,
+      "response_time": 0.002519369125366211,
+      "url": "http://localhost:8000/api/v1/health"
+    },
+    {
+      "endpoint": "/api/v1/sessions/available",
+      "method": "GET",
+      "status": 500,
+      "expected": 200,
+      "success": false,
+      "response_time": 0.0054399967193603516,
+      "url": "http://localhost:8000/api/v1/sessions/available"
+    },
+    {
+      "endpoint": "/api/v1/sessions/available?session_type=private",
+      "method": "GET",
+      "status": 500,
+      "expected": 200,
+      "success": false,
+      "response_time": 2.0577476024627686,
+      "url": "http://localhost:8000/api/v1/sessions/available?session_type=private"
+    },
+    {
+      "endpoint": "/",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 2.0647530555725098,
+      "url": "http://localhost:8000/"
+    },
+    {
+      "endpoint": "/api/v1/health",
+      "method": "GET",
+      "status": 404,
+      "expected": 200,
+      "success": false,
+      "response_time": 0.0023152828216552734,
+      "url": "http://localhost:8000/api/v1/health"
+    },
+    {
+      "endpoint": "/api/v1/sessions/available",
+      "method": "GET",
+      "status": 500,
+      "expected": 200,
+      "success": false,
+      "response_time": 0.005219459533691406,
+      "url": "http://localhost:8000/api/v1/sessions/available"
+    },
+    {
+      "endpoint": "/api/v1/sessions/available?session_type=private",
+      "method": "GET",
+      "status": 500,
+      "expected": 200,
+      "success": false,
+      "response_time": 2.0482451915740967,
+      "url": "http://localhost:8000/api/v1/sessions/available?session_type=private"
+    },
+    {
+      "endpoint": "/",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 2.0377883911132812,
+      "url": "http://localhost:8000/"
+    }
+  ]
+}

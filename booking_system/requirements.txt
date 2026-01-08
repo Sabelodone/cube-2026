@@ -1,0 +1,38 @@
+# Core Framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+
+# Database
+sqlalchemy>=2.0.23
+psycopg2-binary>=2.9.9
+alembic>=1.12.0
+
+# Redis & Caching (CRITICAL for high traffic)
+redis>=5.0.0
+aioredis>=2.0.0
+
+# Environment & Configuration
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# HTTP Client & Async
+httpx>=0.25.0
+aiohttp>=3.9.0
+requests>=2.31.0
+
+# Monitoring & Performance
+prometheus-client>=0.19.0
+
+# Utilities
+python-multipart>=0.0.6
+email-validator>=2.1.0
+
+# Testing & Development
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+locust>=2.20.0  # For load testing
+
+# Optional: Payment Gateway Support
+# cryptography>=41.0.0  # For secure payment processing
+sendgrid==6.9.7

@@ -1,0 +1,128 @@
+# app/api/endpoints/sessions.py - Optimized for production
+from fastapi import APIRouter, Depends, HTTPException, Query, BackgroundTasks
+from sqlalchemy.orm import Session
+from typing import List, Optional
+from datetime import datetime, date, timedelta
+import redis
+import json
+
+from app.db.session import get_db
+from app.schemas.session import SessionResponse
+from app.services.booking_service import BookingService
+from app.services.session_generator import SessionGenerator
+from app.db.models import Session as SessionModel
+
+router = APIRouter()
+
+# Redis connection for caching
+redis_client = redis.Redis(host='localhost', port=6379, db=0, decode_responses=True)
+
+@router.get("/available", response_model=List[SessionResponse])
+async def get_available_sessions(
+    date_filter: Optional[date] = Query(None, alias="date"),
+    subject: Optional[str] = Query(None),
+    grade: Optional[str] = Query(None),
+    session_type: Optional[str] = Query(None),
+    db: Session = Depends(get_db)
+):
+    """
+    Get available sessions with caching for high traffic.
+    """
+    # Create cache key based on filters
+    cache_key = f"sessions:{date_filter}:{subject}:{grade}:{session_type}"
+    
+    # Try to get from cache first
+    cached_data = redis_client.get(cache_key)
+    if cached_data:
+        return json.loads(cached_data)
+    
+    booking_service = BookingService(db)
+    
+    # Build filters
+    filters = {}
+    if date_filter:
+        filters['date'] = date_filter
+    if subject:
+        filters['subject'] = subject
+    if grade:
+        filters['grade'] = grade
+    if session_type:
+        filters['session_type'] = session_type
+    
+    # Get sessions
+    sessions = booking_service.get_available_sessions(filters)
+    
+    # Cache for 5 minutes (300 seconds)
+    if sessions:
+        redis_client.setex(cache_key, 300, json.dumps([s.dict() for s in sessions]))
+    
+    return sessions
+
+@router.post("/generate", status_code=201)
+async def generate_sessions(
+    months_ahead: int = Query(3, ge=1, le=12),
+    background_tasks: BackgroundTasks = None,
+    db: Session = Depends(get_db)
+):
+    """
+    Generate sessions for upcoming months (Admin only).
+    Runs in background for large generations.
+    """
+    def generate_in_background():
+        generator = SessionGenerator()
+        generator.generate_monthly_sessions(db, months_ahead)
+        
+        # Clear cache since new sessions were added
+        redis_client.delete_pattern("sessions:*")
+    
+    if background_tasks:
+        background_tasks.add_task(generate_in_background)
+        return {"message": "Session generation started in background"}
+    else:
+        generator = SessionGenerator()
+        count = generator.generate_monthly_sessions(db, months_ahead)
+        return {"message": f"Generated {count} sessions"}
+
+@router.get("/stats")
+async def get_session_stats(db: Session = Depends(get_db)):
+    """
+    Get session statistics for dashboard.
+    """
+    stats_key = "session_stats"
+    cached_stats = redis_client.get(stats_key)
+    
+    if cached_stats:
+        return json.loads(cached_stats)
+    
+    # Calculate statistics
+    total_sessions = db.query(SessionModel).filter(
+        SessionModel.is_active == True,
+        SessionModel.start_time > datetime.now()
+    ).count()
+    
+    available_sessions = db.query(SessionModel).filter(
+        SessionModel.is_active == True,
+        SessionModel.start_time > datetime.now(),
+        SessionModel.current_students < SessionModel.max_students
+    ).count()
+    
+    group_sessions = db.query(SessionModel).filter(
+        SessionModel.is_active == True,
+        SessionModel.start_time > datetime.now(),
+        SessionModel.session_type == "group"
+    ).count()
+    
+    private_sessions = total_sessions - group_sessions
+    
+    stats = {
+        "total_sessions": total_sessions,
+        "available_sessions": available_sessions,
+        "group_sessions": group_sessions,
+        "private_sessions": private_sessions,
+        "generated_until": (datetime.now() + timedelta(days=90)).strftime("%Y-%m-%d")
+    }
+    
+    # Cache for 1 hour
+    redis_client.setex(stats_key, 3600, json.dumps(stats))
+    
+    return stats

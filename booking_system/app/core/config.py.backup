@@ -1,0 +1,58 @@
+# app/core/config.py
+from pydantic_settings import BaseSettings
+from typing import List, Optional
+
+class Settings(BaseSettings):
+    # API
+    API_V1_STR: str = "/api/v1"
+    PROJECT_NAME: str = "Tutoring Booking System"
+    
+    # Database
+    DATABASE_URL: str = "sqlite:///./tutoring.db"
+    
+    # CORS
+    BACKEND_CORS_ORIGINS: List[str] = [
+        "http://localhost:3000",
+        "http://localhost:8000",
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:8000",
+    ]
+
+    # Security
+    SECRET_KEY: str = "development-secret-key-change-in-production"
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+
+    # PayFast Configuration
+    PAYFAST_MERCHANT_ID: str = "10000100"  # Sandbox ID
+    PAYFAST_MERCHANT_KEY: str = "46f0cd694581a"  # Sandbox Key
+    PAYFAST_PASSPHRASE: Optional[str] = "jt7NOE43FZPn"  # Sandbox Passphrase
+    PAYFAST_SANDBOX: bool = True  # Set to False in production
+    PAYFAST_IPN_SECRET: Optional[str] = None  # Optional IPN secret
+    
+    # Application URLs
+    FRONTEND_URL: str = "http://localhost:3000"    
+    BACKEND_URL: str = "http://localhost:8000"     
+
+    # Email Configuration (for NotificationService)
+    SENDGRID_API_KEY: Optional[str] = None
+    EMAIL_FROM: str = "noreply@example.com"
+    ADMIN_EMAIL: Optional[str] = None
+    SUPPORT_EMAIL: Optional[str] = "support@example.com"
+    
+    # Optional: Add DEBUG setting if you want      
+    DEBUG: bool = True
+
+    class Config:
+        env_file = ".env"
+        case_sensitive = True
+        @classmethod
+        def parse_env_var(cls, field_name: str, raw_val: str):
+            if field_name == "BACKEND_CORS_ORIGINS":
+                if raw_val.startswith("[") and raw_val.endswith("]"):
+                    import json
+                    return json.loads(raw_val)     
+                return [origin.strip() for origin in raw_val.split(",") if origin.strip()]
+            return raw_val
+
+settings = Settings()

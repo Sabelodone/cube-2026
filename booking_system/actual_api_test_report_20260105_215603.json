@@ -1,0 +1,75 @@
+{
+  "timestamp": "2026-01-05T21:56:03.728930",
+  "base_url": "http://localhost:8000",
+  "summary": {
+    "total": 7,
+    "passed": 3,
+    "failed": 4,
+    "success_rate": 42.857142857142854
+  },
+  "details": [
+    {
+      "endpoint": "/",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 2.040156602859497,
+      "url": "http://localhost:8000/"
+    },
+    {
+      "endpoint": "/health",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 0.0018544197082519531,
+      "url": "http://localhost:8000/health"
+    },
+    {
+      "endpoint": "/config",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "success": true,
+      "response_time": 0.001443624496459961,
+      "url": "http://localhost:8000/config"
+    },
+    {
+      "endpoint": "/api/v1/sessions/available",
+      "method": "GET",
+      "status": 500,
+      "expected": 200,
+      "success": false,
+      "response_time": 0.01808905601501465,
+      "url": "http://localhost:8000/api/v1/sessions/available"
+    },
+    {
+      "endpoint": "/api/v1/sessions/available",
+      "method": "GET",
+      "status": 500,
+      "expected": 200,
+      "success": false,
+      "response_time": 2.043358325958252,
+      "url": "http://localhost:8000/api/v1/sessions/available"
+    },
+    {
+      "endpoint": "/api/v1/bookings/",
+      "method": "POST",
+      "status": 200,
+      "expected": 201,
+      "success": false,
+      "response_time": 2.0872509479522705,
+      "url": "http://localhost:8000/api/v1/bookings/"
+    },
+    {
+      "endpoint": "/api/v1/bookings/",
+      "method": "POST",
+      "status": 200,
+      "expected": 201,
+      "success": false,
+      "response_time": 0.012646913528442383,
+      "url": "http://localhost:8000/api/v1/bookings/"
+    }
+  ]
+}

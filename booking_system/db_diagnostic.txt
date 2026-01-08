@@ -1,0 +1,50 @@
+DATABASE DIAGNOSTIC REPORT
+============================================================
+Database: tutoring.db
+File size: 20480 bytes
+
+Found 2 table(s):
+
+========================================
+Table: sessions
+========================================
+Columns:
+  id (INTEGER) NOT NULL
+  subject (VARCHAR)
+  grade (INTEGER)
+  start_time (DATETIME)
+  tutor_name (VARCHAR)
+  price (FLOAT)
+  session_type (VARCHAR)
+  max_students (INTEGER)
+  current_students (INTEGER)
+  is_active (BOOLEAN)
+
+Total rows: 0
+
+========================================
+Table: bookings
+========================================
+Columns:
+  id (INTEGER) NOT NULL
+  session_id (INTEGER)
+  student_name (VARCHAR)
+  student_email (VARCHAR)
+  student_phone (VARCHAR)
+  amount (FLOAT)
+  currency (VARCHAR)
+  booking_status (VARCHAR(9))
+  payment_status (VARCHAR(9))
+  payment_gateway (VARCHAR)
+  payment_reference (VARCHAR)
+  merchant_order_id (VARCHAR)
+  created_at (DATETIME)
+  updated_at (DATETIME)
+  paid_at (DATETIME)
+
+Total rows: 0
+
+========================================
+INTEGRITY CHECK
+========================================
+Result: ok
